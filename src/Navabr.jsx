@@ -3,12 +3,14 @@ import React, { useEffect, useState } from "react";
 import { FaLocationDot, FaMagnifyingGlass, FaChevronDown } from "react-icons/fa6";
 import { CgProfile } from "react-icons/cg";
 import { Link, NavLink } from "react-router-dom";
+import {useSelector} from 'react-redux';
 
 const Navbar = () => {
   const [userAddress, setUserAddress] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
+  const cartItems = useSelector((state) => state.cart.items);
   useEffect(() => {
     const savedAddress = localStorage.getItem("userAddress");
     if (savedAddress) setUserAddress(savedAddress);
@@ -67,10 +69,10 @@ const Navbar = () => {
                   Home
                 </NavLink>
                 <NavLink
-                  to="/menu"
+                  to="/cart"
                   className="text-sm font-medium text-white/90 px-3 py-1 rounded-md hover:bg-white/10 transition"
                 >
-                  Menu
+                  Cart{cartItems.length > 0 ? ` (${cartItems.length})` : ""}
                 </NavLink>
                 <NavLink
                   to="/orders"
@@ -181,7 +183,7 @@ const Navbar = () => {
           <div className="lg:hidden px-4 pb-4">
             <div className="flex flex-col gap-2">
               <NavLink to="/" className="text-white/90 px-3 py-2 rounded-md hover:bg-white/10">Home</NavLink>
-              <NavLink to="/menu" className="text-white/90 px-3 py-2 rounded-md hover:bg-white/10">Menu</NavLink>
+              <NavLink to="/cart" className="text-white/90 px-3 py-2 rounded-md hover:bg-white/10">Menu</NavLink>
               <NavLink to="/orders" className="text-white/90 px-3 py-2 rounded-md hover:bg-white/10">Orders</NavLink>
               <Link to="/location" className="text-white/90 px-3 py-2 rounded-md hover:bg-white/10">Set location</Link>
             </div>

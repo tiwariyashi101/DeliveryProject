@@ -1,9 +1,11 @@
 import React from "react";
 import Lottie from "lottie-react";
 import Pizza from "./Delivery guy order pickup.json"; // your JSON animation
+import Product from "./product";
 
 const Home = () => {
-  return (
+  return (<>
+  
     <div
       style={{
         display: "flex",
@@ -48,7 +50,10 @@ const Home = () => {
       >
         <Lottie animationData={Pizza} loop={true} autoplay={true} />
       </div>
+      
     </div>
+    <Product/>
+    </>
   );
 };
 
